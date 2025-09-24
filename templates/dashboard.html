@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+    <li><a href="{% url 'update_profile' %}">Update profile</a></li>
+    <li><a href="{% url 'create_blog' %}">Add new blog</a></li>
+    <li><a href="{% url 'my_blogs' %}">My blogs</a></li>
+    <li><a href="{% url 'history_view' %}">My history</a></li>
+    <li><a href="{% url 'favourite_blogs' %}">Blogs marked favourite</a></li>
+    <li><a href="{% url 'logout' %}">Logout</a></li>
+    <li><a href="{% url 'home' %}">Go to homepage</a></li>
+</body>
+</html>

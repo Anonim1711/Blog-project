@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update profile</title>
+</head>
+<body>
+    <h2>Update profile</h2>
+    
+    <div>
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{message}}</p>
+            {% endfor %}
+        {% endif %}
+    </div>
+    <div>
+        <form method='post'>
+            {% csrf_token %}
+            {{ form }}
+            <button>Update Profile</button>
+        </form>
+    </div>
+</body>
+</html>

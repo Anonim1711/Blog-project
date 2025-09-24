@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog</title>
+</head>
+<body>
+    <div>
+        <h3>{{ blog.title }}</h3>
+        <p style="cursor: pointer;" onclick="add_like({{ blog.id }})" id="like_count">like {{ blog.like }}</p>
+        <p style="cursor: pointer;" onclick="dis_like({{ blog.id }})" id="dislike_count">dislike {{ blog.dislike }}</p>
+        <p style="cursor: pointer;" onclick="mark_favourite({{ blog.id }})" id="favourite">Mark as favourite</p>
+        <hr>
+        <p>{{blog.text}}</p>
+    </div>
+    <div>
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{message}}</p>
+            {% endfor %}
+        {% endif %}
+    </div>
+    <hr>
+    <div>
+        <h4>Comments</h4>
+        {% for comment in comments %}
+            <div>
+                <p>{{ comment.user.username }}: {{ comment.text }}</p>
+                <p style="cursor: pointer;"><b ondblclick="reply({{ comment.id }}, '{{ comment.text }}')">reply</b></p>
+                <div style="display: flex;">
+                    <p style="cursor: pointer;" onclick="add_like_comment({{ comment.id }})" id="like_comment_{{ comment.id }}">like {{ comment.like }}&nbsp;&nbsp;&nbsp;</p>
+                    <p style="cursor: pointer;" onclick="dis_like_comment({{ comment.id }})" id="dislike_comment_{{ comment.id }}">dislike {{ comment.dislike }}</p>
+                </div>
+            
+                <div>
+                    {% for reply in replies %}
+                        {% if reply.reply.id == comment.id %}
+                            <p style="margin-left: 50px;">{{ reply.user.username }}: {{ reply.text }}</p>
+                            <p style="cursor: pointer; margin-left: 50px;"><b ondblclick="reply({{ reply.id }}, '{{ reply.text }}')">reply</b></p>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <hr>
+            </div>
+        {% empty %}
+            <p>No comments yet.</p>
+        {% endfor %}
+    </div>
+    <div>
+        <h4>Write a comment</h4>
+        <form method="post" action="{% url 'comment_view' %}">
+            {% csrf_token %}
+            <div id="reply_box"></div>
+            <input type="hidden" id = "reply_id" name = 'reply'>
+            <input type="hidden" name="blog" value="{{ blog.id }}">
+            <textarea name="text"></textarea>
+            <button type="submit">Submit</button>
+    </div>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

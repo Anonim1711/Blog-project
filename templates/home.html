@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        Go to dashboard <a href="{% url 'dashboard' %}">Dashboard</a>
+    </div>
+    <div>
+        <h2>All blogs</h2>
+        {% for blog in blogs %}
+            <div>
+                <h4><a href="{% url 'blog_detail' blog.id %}">{{ blog.title }}</a></h4>
+                <h5>Author: {{blog.author}}</h5>
+                <hr>
+            </div>
+        {% endfor %}
+        {% for ext in extended %}
+            <div>
+                <h4><a href="{% url 'blog_detail' ext.id %}">{{ ext.title }}</a></h4>
+                <h5>Author: {{ext.author}}</h5>
+                <hr>
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

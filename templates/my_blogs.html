@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My blogs</title>
+</head>
+<body>
+    <h2>My blogs</h2>
+    {% for blog in blogs %}
+        <div style="display: flex;">
+            <p>Likes: {{ blog.like }}</p>
+            <p style="margin-left: 10px;">Dislikes: {{ blog.dislike }}</p>
+            <p style="margin-left: 10px;">Seen: {{ blog.seen }}</p>
+        </div>
+        <div>
+            <h3>{{ blog.title }}</h3>
+            <p>{{ blog.text }}</p>
+            <a href="{% url 'update_blog' blog.id %}">Update this blog</a>
+            <a href="{% url 'delete_blog' blog.id %}">Delete this blog</a>
+            <hr>
+        </div>
+    {% empty %}
+        <p>No blogs available.</p>
+    {% endfor %}
+</body>
+</html>

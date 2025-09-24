@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update blog</title>
+</head>
+<body>
+    <div>
+        <form method = 'post'>
+            {% csrf_token %}
+            <h2>Update Blog</h2>
+            {% if messages %}
+                {% for message in messages %}
+                    <p>{{message}}</p>
+                {% endfor %}
+            {% endif %}
+            
+            {{ form.as_p }}
+            <button>Update Blog</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My history</title>
+</head>
+<body>
+    <div>
+        <h2>My history</h2>
+            {% for i in history %}
+                <p><a href="{% url 'blog_detail' i.blog.id %}">{{ i.blog.title }}</a></p>
+            {% empty %}
+                <p>No history available.</p>
+            {% endfor %}
+    </div>
+</body>
+</html>
